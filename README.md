@@ -4,16 +4,36 @@ Two tools for runners on one page: plan your weekly mileage, and work out lap sp
 
 **[Open Running Utilities](https://pierceseigne.com/running-utilities/)**
 
-<img src=".github/images/weekly-mileage.png" alt="Running Utilities with the Weekly Mileage Planner tab open" width="700">
+<p>
+  <img src=".github/images/weekly-mileage.png" alt="A 50-mile week in the mileage planner, drawn as track lanes" width="380">
+  <img src=".github/images/track-splits.png" alt="Lap splits for a 15:30 5,000 m on a 400 m track" width="380">
+</p>
 
-- **[Weekly Mileage Planner](https://github.com/pseigne/weekly-mileage-planner):** set a weekly goal and spread the remaining miles across your open days
-- **[Track Split Calculator](https://github.com/pseigne/track-split-calculator):** get even-pace splits for any distance on a 200m, 400m, or custom track
+- **Weekly mileage**: set a weekly goal, enter the days you've planned, and see what's left. Spread the rest
+  evenly over the open days, in tenths of a mile, with the week adding up to the goal exactly. The week is
+  drawn on the track against the daily average that makes the goal.
+- **Track splits**: enter a target time, pick a race and a track (or enter your own), and get the split and
+  the cumulative time for every lap, with the short first stretch of races that aren't whole laps (the
+  300 m of a 1500, the 9 m of a mile).
 
-## How it works
+Both tools keep the layouts of the originals and wear the heat-sheet design of the NCAA qualification
+tracker, described in [`design.md`](design.md).
+Hash links (`#weekly-mileage`, `#track-splits`) open a tool directly and work with back and forward. Both
+tools stay loaded, so switching between them keeps what you typed.
 
-Each tool keeps its original HTML, CSS, JavaScript, colors, layout, controls, and calculation behavior. A small tab bar switches between independent iframe pages, preserving their inputs while the page remains open. The original mileage planner retains its own theme toggle. Hash links (`#weekly-mileage` and `#track-splits`) support direct links and browser history. The tab page retargets the original footer links so the portfolio link opens at the top level and GitHub opens in a new tab, without editing the archived files.
+The original versions live on in their own repositories,
+[weekly-mileage-planner](https://github.com/pseigne/weekly-mileage-planner) and
+[track-split-calculator](https://github.com/pseigne/track-split-calculator).
 
-The original projects' source files are copied without modification into `public/weekly-mileage` and `public/track-splits`. `original-sources.json` records their original commits and SHA-256 checksums; tests verify those files remain unchanged. Chart.js and Font Awesome load from the original CDN URLs. The local Chart.js dependency is only used to make browser tests independent of CDN availability.
+## How it's built
+
+React 19 and Vite. `src/tools.js` lists the tools; each lives in `src/tools/<name>/` as a `model.js` of
+plain functions (the arithmetic, tested on its own) and the components that draw it. Shared components are
+in `src/kit/`: the header, pill groups, the answer card and its number, data and track cards, the table, the
+line, number fields, detail cards, and buttons. Nothing in the kit knows about a particular tool.
+
+Adding a tool means a folder under `src/tools/` and one entry in `src/tools.js`. On the dev server, `#kit`
+shows every kit component on one page; production builds leave it out.
 
 ## Development
 
@@ -21,18 +41,21 @@ Use Node 22.12+ (Node 24 recommended).
 
 ```sh
 npm ci
-npm run dev
-npm test
+npm run dev            # http://127.0.0.1:5173/running-utilities/
+npm run lint
+npm test               # Vitest: models and components
 npx playwright install chromium
-npm run test:browser
+npm run test:browser   # Playwright: real browser, three widths, both themes, axe
 npm run build
 npm run preview
 ```
 
-Vite serves and builds under `/running-utilities/`.
-
 ## Publishing
 
-Pushes to `main` run source-integrity and browser tests, then build and publish to `https://pseigne.github.io/running-utilities/` through GitHub Actions.
+Pushes to `main` lint, run both test suites, build, and publish to `https://pseigne.github.io/running-utilities/`
+through GitHub Actions.
 
-The portfolio deployment includes this public repository's built files under `/running-utilities/` on `pierceseigne.com`. It checks for new commits once daily at 06:07 UTC and deploys when needed. A manual run of the portfolio deployment publishes immediately. This project does not set its own CNAME or change the portfolio domain.
+The portfolio deployment includes this public repository's built files under `/running-utilities/` on
+`pierceseigne.com`. It checks for new commits once daily at 06:07 UTC and deploys when needed; a manual run of
+the portfolio deployment publishes immediately. It runs `npm test` and `npm run build` and copies `dist/`.
+This project does not set its own CNAME or change the portfolio domain.
