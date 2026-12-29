@@ -1,6 +1,13 @@
 # Running Utilities
 
-A **weekly mileage planner** and a **track split calculator**, at **https://pierceseigne.com/running-utilities/**.
+Two tools for runners on one page: plan your weekly mileage, and work out lap splits for a goal time.
+
+**[Open Running Utilities](https://pierceseigne.com/running-utilities/)**
+
+<p>
+  <img src=".github/images/weekly-mileage.png" alt="A 50-mile week in the mileage planner, drawn as track lanes" width="380">
+  <img src=".github/images/track-splits.png" alt="Lap splits for a 15:30 5,000 m on a 400 m track" width="380">
+</p>
 
 - **Weekly mileage**: set a weekly goal, enter the days you've planned, and see what's left. Spread the rest
   evenly over the open days, in tenths of a mile, with the week adding up to the goal exactly. The week is
